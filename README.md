@@ -8,7 +8,7 @@
 打包与启动逻辑。
 
 - 本移植仓库：https://github.com/rustardust/yiyin-linux
-- 上游项目：https://github.com/ggchivalrous/yiyin （MIT），上游原始 README 见 `README.upstream.md`
+- 上游项目：https://github.com/ggchivalrous/yiyin （GPL-3.0），上游原始 README 见 `README.upstream.md`
 - 技术栈：Electron 24 + Svelte 4 + Vite 5 + sharp + exiftool + ffmpeg
 
 ## 快速使用

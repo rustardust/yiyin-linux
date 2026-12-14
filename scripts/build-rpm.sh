@@ -25,7 +25,7 @@ Name:           $NAME
 Version:        $VERSION
 Release:        1%{?dist}
 Summary:        照片水印添加工具（壹印）
-License:        MIT
+License:        GPL-3.0
 URL:            https://github.com/ggchivalrous/yiyin
 Vendor:         yiyin-linux fork
 AutoReqProv:    no

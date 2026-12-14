@@ -7,7 +7,7 @@
     "name": "ggchivalrous",
     "url": "https://github.com/ggchivalrous/yiyin"
   },
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/ggchivalrous/yiyin",
   "main": "dist-electron/main/index.js",
   "scripts": {
