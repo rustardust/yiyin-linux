@@ -1,0 +1,133 @@
+{
+  "name": "yiyin",
+  "type": "module",
+  "version": "1.6.0",
+  "description": "一款照片水印添加工具",
+  "author": {
+    "name": "ggchivalrous",
+    "url": "https://github.com/ggchivalrous/yiyin"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ggchivalrous/yiyin",
+  "main": "dist-electron/main/index.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "tsc": "tsc --noEmit",
+    "push:release": "node release.js",
+    "push:dev": "node dev.js",
+    "fix": "eslint --fix",
+    "release": "auto-release",
+    "dist": "vite build && electron-builder --linux --dir",
+    "dist:rpm": "npm run dist && bash scripts/build-rpm.sh"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "octokit": "^3.1.0",
+    "sharp": "0.33.5"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^8.1.1",
+    "@ggchivalrous/db-ui": "^1.3.1",
+    "@ggcv/auto-release": "^1.0.3",
+    "@sveltejs/vite-plugin-svelte": "^3.0.1",
+    "@types/adm-zip": "^0.5.5",
+    "@types/fluent-ffmpeg": "^2.1.21",
+    "@types/tar": "^6.1.11",
+    "adm-zip": "^0.5.12",
+    "axios": "^1.6.5",
+    "electron": "^24.2.0",
+    "electron-builder": "^24.6.3",
+    "eslint": "^10.2.0",
+    "eslint-plugin-format": "^2.0.1",
+    "eslint-plugin-svelte": "^3.17.0",
+    "exif-parser": "^0.1.12",
+    "exifreader": "^4.13.0",
+    "mime": "^3.0.0",
+    "node-addon-api": "7.1.1",
+    "node-gyp": "11.4.2",
+    "sass": "^1.64.2",
+    "svelte": "^4.2.8",
+    "tar": "^6.2.0",
+    "typescript": "^5.0.4",
+    "vite": "^5.0.10",
+    "vite-plugin-electron": "^0.11.2",
+    "vite-plugin-electron-renderer": "^0.14.2"
+  },
+  "build": {
+    "asar": false,
+    "appId": "com.ggchivalrous.yiyin",
+    "productName": "yiyin",
+    "copyright": "Copyright © 2023 ${author}",
+    "directories": {},
+    "extends": [],
+    "extraMetadata": {
+      "main": "./main/index.js",
+      "type": "commonjs"
+    },
+    "artifactName": "yiyin-${version}-${platform}-${arch}.${ext}",
+    "files": [
+      {
+        "from": "dist-electron",
+        "to": ".",
+        "filter": [
+          "**/*",
+          "!package.json"
+        ]
+      },
+      "package.json"
+    ],
+    "mac": {
+      "icon": "./icon/icon.icns",
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "dmg": {
+      "icon": "./icon/icon.icns",
+      "iconSize": 100,
+      "contents": [
+        {
+          "x": 380,
+          "y": 280,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 110,
+          "y": 280,
+          "type": "file"
+        }
+      ]
+    },
+    "win": {
+      "icon": "./icon/icon.ico",
+      "target": [
+        "msi",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false,
+      "perMachine": false
+    },
+    "linux": {
+      "icon": "./build/icons",
+      "target": [
+        "dir"
+      ],
+      "executableName": "yiyin",
+      "category": "Graphics",
+      "maintainer": "yiyin-linux fork <yi@localhost>",
+      "description": "壹印 (yiyin) 照片水印添加工具，Linux 移植版",
+      "desktop": {
+        "Name": "壹印",
+        "GenericName": "Photo Watermark Tool",
+        "Comment": "为照片添加相机参数水印",
+        "Categories": "Graphics;Photography;",
+        "StartupWMClass": "yiyin"
+      }
+    }
+  }
+}

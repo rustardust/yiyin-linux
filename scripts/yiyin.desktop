@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=壹印
+Name[en_US]=Yiyin
+GenericName=照片水印工具
+GenericName[en_US]=Photo Watermark Tool
+Comment=为照片添加相机参数水印
+Comment[en_US]=Add camera information watermarks to photos
+Exec=/opt/yiyin/yiyin %U
+Icon=yiyin
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=watermark;photo;exif;watermark;水印;照片;
+StartupNotify=true
+StartupWMClass=yiyin
